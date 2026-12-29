@@ -1,6 +1,12 @@
-# Naresh Choudhary
+# Narexh — Naresh Choudhary
 
 Static HTML, CSS and JavaScript for the portfolio. Vercel can serve the repository root directly. To preview locally, run `python3 -m http.server 8000` in this directory and visit [localhost](http://localhost:8000/). Use an HTTP server so the browser can load the JavaScript modules.
+
+## The studio and archive
+
+The one-screen studio in [index.html](index.html) includes its own styles, animation logic and embedded fonts. The studio reads the same two content lists as the [work archive](archive.html). Scroll down or choose **portfolio** to enter the laptop. Use the arrow keys, swipe, or select the laptop screen to switch cases. **My studio** returns from the laptop. The badge links to About.
+
+The studio photography and transition stream from the supplied Higgs and CloudFront URLs. The animated previews for Afterlight and 35mm are silent browser captures of the public projects. Visitors who prefer reduced motion see still covers. The archive keeps native scrolling and the original video links.
 
 ## Add a video
 
@@ -52,7 +58,7 @@ Paste this into the `projects` list in [content/projects.js](content/projects.js
 },
 ```
 
-Set `featured: true` to include an item in [Selected work](index.html#portfolio). Featured projects appear first, then long-form films and shorts, each in list order. The first item supplies the opening cover. Choose a wide still with the subject near the middle. Omit the flag to keep an item in its regular section.
+Set `featured: true` to show an item on the [laptop](index.html#portfolio). Featured projects appear first, then long-form films and shorts, each in list order. Include a poster for reduced motion. For a moving project preview add a field such as `preview: "assets/demo.webm",` pointing to a silent WebM or MP4. Featured videos can play directly from their URL. Omit the flag to keep an item in its regular section.
 
 Project titles open the live URL or source by default. For a case study, follow the 35mm example and add a unique `slug`, `tools` and a `chapters` list. Each chapter takes a title, text and optionally an image path and descriptive alt text. Its address is `project.html?id=YOUR_SLUG`.
 

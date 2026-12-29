@@ -99,13 +99,13 @@ function play(video) {
   player.append(media);
 }
 
-function cover(item, eager = false) {
+function cover(item) {
   const src = item.poster || (item.url && videoSource(item.url).cover);
   const box = element("span", "cover");
   if (src) {
     const img = new Image();
     img.alt = "";
-    img.loading = eager ? "eager" : "lazy";
+    img.loading = "lazy";
     img.onerror = () => {
       const fallback = item.url && videoSource(item.url).cover;
       if (fallback && img.src !== fallback) img.src = fallback;
@@ -127,50 +127,6 @@ function projectLink(item) {
 
 const films = longForm.map(video => ({ ...video, portrait: false }));
 const shorts = shortForm.map(video => ({ ...video, portrait: true }));
-const selected = [...projects, ...films, ...shorts].filter(item => item.featured);
-const tabs = [];
-let current = 0;
-const number = value => String(value).padStart(2, "0");
-
-function show(index) {
-  current = (index + selected.length) % selected.length;
-  const item = selected[current];
-  const feature = item.url ? element("button") : projectLink(item);
-  if (item.url) feature.onclick = () => play(item);
-  feature.className = "feature" + (item.portrait ? " vertical" : "");
-  const title = element("span", "feature-name", item.title);
-  title.append(element("i", item.url ? "play" : "arrow"));
-  const description = item.summary || [item.role, item.year].filter(Boolean).join(" · ");
-  const caption = element("span", "caption");
-  caption.append(title, element("span", "feature-summary", description));
-  const image = cover(item, true);
-  if (item.portrait && image.firstChild) {
-    const backdrop = image.firstChild.cloneNode();
-    backdrop.className = "backdrop";
-    backdrop.onerror = () => backdrop.remove();
-    image.prepend(backdrop);
-  }
-  feature.append(image, caption);
-  $("#feature").replaceChildren(feature);
-  $("#counter").replaceChildren(number(current + 1), element("span"), number(selected.length));
-  tabs.forEach((tab, i) => tab.setAttribute("aria-pressed", i === current));
-}
-
-selected.forEach((item, i) => {
-  const tab = element("button");
-  const caption = element("span", "tab-label", item.title);
-  caption.append(element("small", "", item.category || item.role || "Video"));
-  tab.append(cover(item), caption);
-  tab.onclick = () => show(i);
-  $("#chooser").append(tab);
-  tabs.push(tab);
-});
-$("#portfolio").hidden = !selected.length;
-if (selected.length) show(0);
-$(".controls").hidden = $("#chooser").hidden = selected.length < 2;
-$(".controls button:first-child").onclick = () => show(current - 1);
-$(".controls button:last-child").onclick = () => show(current + 1);
-
 function renderGallery(id, videos) {
   if (!videos.length) return;
   const section = $("#" + id);

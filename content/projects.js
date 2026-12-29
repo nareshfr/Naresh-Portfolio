@@ -7,6 +7,7 @@ export const projects = [
     source: "https://github.com/nareshfr/afterlight",
     poster: "assets/afterlight.webp",
     featured: true,
+    preview: "assets/flight.webm",
     slug: "afterlight",
     tools: "Three.js, JavaScript, WebGL",
     chapters: [
@@ -38,6 +39,7 @@ export const projects = [
     live: "https://35mm.social/",
     poster: "assets/35mm.webp",
     featured: true,
+    preview: "assets/galaxy.webm",
     slug: "35mm",
     tools: "React, Three.js, Supabase, Python",
     chapters: [
