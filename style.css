@@ -303,6 +303,7 @@ p, a { overflow-wrap: anywhere; }
 .reel-controls button:enabled:hover,.close:hover { background: white; color: #121629; }
 .gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
 #short-form .gallery {
+  overscroll-behavior: contain auto;
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
