@@ -70,4 +70,4 @@ Project titles open the live URL or source by default. For a case study, follow 
 
 ## Media
 
-The opening uses Naresh’s supplied logo and a silent capture of the [Afterlight](https://github.com/nareshfr/afterlight) game world. The case study uses its playable chase, holographic preview and amber dunes captures. The [35mm](https://github.com/nareshfr/35mm) cover uses its social image. The case study shows the [guest app](https://35mm.social/) home and Taste Galaxy. The nine portrait posters come from Naresh's original YouTube uploads. [Geist](assets/fonts/OFL.txt) is bundled under the SIL Open Font License.
+The opening uses a silent loop cut from Naresh’s [Afterlight](https://github.com/nareshfr/afterlight) screen recording. The supplied Holographic cockpit still appears in Selected Work, the featured project link, and the first chapter of the case study. The [35mm](https://github.com/nareshfr/35mm) cover uses its social image. The case study shows the [guest app](https://35mm.social/) home and Taste Galaxy. The nine portrait posters come from Naresh's original YouTube uploads. [Geist](assets/fonts/OFL.txt) is bundled under the SIL Open Font License.

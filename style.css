@@ -124,8 +124,9 @@ p, a { overflow-wrap: anywhere; }
 .hero-scene::after {
   content: "";
   background:
-    linear-gradient(90deg,#080f26c2,transparent 67%),
-    linear-gradient(180deg,#080b1c9c 0%,#0b18352b 32%,#0b123e37 49%,#0a101ee8 92%);
+    linear-gradient(90deg,#0009,transparent 72%),
+    linear-gradient(180deg,#0004,transparent 44%,#000a),
+    rgb(0 0 0 / .17);
 }
 .hero-inner {
   display: flex;
@@ -371,7 +372,7 @@ dialog::backdrop { background: #050812ed; }
   .hero-inner { padding-top: max(126px, 28svh); flex-direction: column; align-items: start; justify-content: end; gap: 23px; padding-bottom: 18px; }
   .hero:has(.hero-scene[hidden]) .hero-inner { align-items: start; justify-content: center; }
   .hero:has(.hero-scene[hidden]) .hero-credit { align-self: start; }
-  .hero-scene > * { object-position: 28% center; }
+  .hero-scene > * { object-position: center; }
   .hero-credit { padding: 5px 10px 5px 5px; min-width: 0; }
   .hero-credit img { width: 51px; height: 36px; }
   .hero-credit .eyebrow { font-size: .57rem; }

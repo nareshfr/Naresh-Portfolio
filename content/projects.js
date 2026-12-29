@@ -6,6 +6,7 @@ export const projects = [
     summary: "I built a flight game where every keystroke keeps an air taxi above the city.",
     source: "https://github.com/nareshfr/afterlight",
     poster: "assets/afterlight.webp",
+    coverAspectRatio: "2113 / 1021",
     featured: true,
     slug: "afterlight",
     tools: "Three.js, JavaScript, WebGL",
@@ -14,7 +15,7 @@ export const projects = [
         title: "Flying by touch",
         text: "In Afterlight, the second experience in Type2Fly, you pilot an air taxi by typing radio transmissions. Each correct letter adds speed, lift and stability. A typo breaks the rhythm. Use Backspace to correct it before your drive runs out.",
         image: "assets/afterlight.webp",
-        alt: "A transmission beneath the air taxi shows the next letter, typing speed, accuracy and stability."
+        alt: "Cockpit view of the rain-soaked Holographic district, with flight telemetry and a violet light installation."
       },
       {
         title: "Light through rain",

@@ -149,6 +149,7 @@ function show(index) {
   mediaLink.setAttribute("aria-label", (isVideo ? "Play " : "View ") + item.title);
   if (isVideo) mediaLink.onclick = () => play(item);
   const image = cover(item, true);
+  if (item.coverAspectRatio) image.style.aspectRatio = item.coverAspectRatio;
   if (item.portrait && image.firstChild) {
     const blur = image.firstChild.cloneNode();
     blur.className = "backdrop";
