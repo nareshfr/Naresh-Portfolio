@@ -2,6 +2,14 @@
 
 Static HTML, CSS and JavaScript for the portfolio. Vercel can serve the repository root directly. To preview locally, run `python3 -m http.server 8000` in this directory and visit [localhost](http://localhost:8000/). Use an HTTP server so the browser can load the JavaScript modules.
 
+## Change the hero background
+
+Put the media in `assets/` and update [content/site.js](content/site.js).
+
+- For a still, set `image: "assets/my-cover.webp"` and leave `video` empty.
+- For a moving background, set `video: "assets/my-reel.mp4"`. Optionally set `image` to the still shown before playback and when reduced motion is enabled.
+- Leave both values as `""` for a plain black hero. The background video is always muted.
+
 ## Add a video
 
 Open [content/videos.js](content/videos.js). Paste an object between the square brackets of the appropriate list, including the trailing comma. Replace the sample details before saving. The order in each list sets the order on the page.
@@ -35,6 +43,10 @@ For a **short**, add this to `shortForm`. The [Short form](index.html#short-form
 - Drop your WebP, JPG or PNG in [assets/posters/](assets/posters/) and use the exact filename, including case. Omit `poster` for automatic YouTube thumbnails or a plain play tile for other providers. A portrait crop from your edit gives the best result for Shorts.
 - The year, role, featured flag and summary are optional. Use a short sentence for featured work. Playback starts on selection and the player is removed when you close it.
 - Keep a list empty with `[]` to hide that gallery.
+
+## Replace the video in Selected Work
+
+In [content/videos.js](content/videos.js), find **Real Estate Ad** inside `shortForm`. Edit its `title`, `url`, `poster`, and `summary` to replace the video in both Selected Work and the library. To feature a different video and retain the ad in the library, move `featured: true` from the ad to the entry you want to showcase. The `longForm` list accepts the same flag.
 
 ## Add a project
 

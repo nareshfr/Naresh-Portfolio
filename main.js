@@ -1,4 +1,4 @@
-import "./motion.js";
+import { pageScroll } from "./motion.js";
 import { projects } from "./content/projects.js";
 import { longForm, shortForm } from "./content/videos.js";
 
@@ -66,7 +66,10 @@ function videoSource(url) {
 const dialog = $("dialog");
 const player = $("#player");
 $(".close").onclick = () => dialog.close();
-dialog.onclose = () => player.replaceChildren();
+dialog.onclose = () => {
+  player.replaceChildren();
+  pageScroll.start();
+};
 dialog.onclick = event => {
   if (event.target === dialog) {
     const rect = dialog.getBoundingClientRect();
@@ -83,6 +86,7 @@ function play(video) {
   const error = () => player.replaceChildren(element("p", "", "This video couldn’t load. Open the original below."));
   player.replaceChildren();
   dialog.showModal();
+  pageScroll.stop();
   if (!embed && !mp4) return error();
 
   const media = element(mp4 ? "video" : "iframe");
