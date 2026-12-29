@@ -13,7 +13,10 @@ if (project) {
     if (!url) continue;
     const link = document.createElement("a");
     link.href = url;
-    link.textContent = action + " ↗";
+    link.textContent = action + " ";
+    const arrow = document.createElement("span");
+    arrow.className = "arrow-icon arrow-up-right";
+    link.append(arrow);
     document.querySelector(".actions").append(link);
   }
 

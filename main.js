@@ -156,7 +156,8 @@ function show(index) {
     blur.onerror = () => blur.remove();
     image.prepend(blur);
   }
-  const icon = element("span", "feature-action", isVideo ? "▶" : "↗");
+  const icon = element("span", "feature-action", isVideo ? "▶" : "")
+  if (!isVideo) icon.append(element("span", "arrow-icon arrow-up-right"));
   icon.setAttribute("aria-hidden", "true");
   mediaLink.append(image, icon);
 
@@ -169,7 +170,8 @@ function show(index) {
   if (item.summary) detail.append(element("p", "", item.summary));
   const action = isVideo ? element("button") : projectLink(item);
   action.className = "text-link";
-  action.textContent = isVideo ? "Watch edit ↗" : (item.chapters?.length ? "View case study ↗" : "Open project ↗");
+  action.textContent = isVideo ? "Watch edit" : (item.chapters?.length ? "View case study" : "Open project");
+  action.append(" ", element("span", "arrow-icon arrow-up-right"));
   if (isVideo) action.onclick = () => play(item);
   caption.append(detail, action);
 
@@ -183,7 +185,7 @@ selected.forEach((item, index) => {
   const entry = element("button");
   const caption = element("span");
   caption.append(element("strong", "", item.title), element("small", "", item.category || item.role || "Video"));
-  const arrow = element("span", "index-arrow", "↗");
+  const arrow = element("span", "index-arrow arrow-icon arrow-up-right");
   arrow.setAttribute("aria-hidden", "true");
   entry.append(cover(item), caption, arrow);
   entry.onclick = () => show(index);
@@ -234,7 +236,7 @@ function scrollReel(direction) {
 previous.onclick = () => scrollReel(-1);
 next.onclick = () => scrollReel(1);
 reel.addEventListener("scroll", syncReel, { passive: true });
-new ResizeObserver(syncReel).observe(reel);
+new ResizeObserver(() => requestAnimationFrame(syncReel)).observe(reel);
 
 for (const project of projects) {
   const row = element("article");
@@ -247,7 +249,8 @@ for (const project of projects) {
   const links = element("div", "project-links");
   for (const [url, action] of [[project.live, "Open app"], [project.source, "View source"]]) {
     if (!url) continue;
-    const external = element("a", "", action + " ↗");
+    const external = element("a", "", action)
+    external.append(" ", element("span", "arrow-icon arrow-up-right"));
     external.href = url;
     links.append(external);
   }
