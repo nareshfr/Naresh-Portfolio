@@ -13,24 +13,39 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-    --bg-color: #0A0E1A; /* Updated from #0B0B0B */
-    --accent-color: #4DB8FF; /* Changed from #FFD447 */
-    --secondary-color: #B3B3B3; /* Kept for contrast */
-    --glow-color: rgba(77, 184, 255, 0.4); /* Changed from rgba(255, 212, 71, 0.4) */
-}
+            --bg-color: #0a0e1a;
+            --accent-color: #4db8ff;
+            --secondary-color: #c0c7d4;
+            --glow-color: rgba(77, 184, 255, 0.16);
+        }
         body {
             background-color: var(--bg-color);
-            color: white;
-            font-family: 'SFPRODISPLAYMEDIUM.OTF',sans-serif;
+            font-family: Inter, system-ui, sans-serif;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            letter-spacing: -0.025em;
         }
         h1, h2, h3 {
-            font-family: 'SFPRODISPLAYMEDIUM.OTF', sans-serif;
-            font-weight: 600;
-            letter-spacing: -0.025em;
             color: white;
+            letter-spacing: -0.045em;
+            text-wrap: balance;
+        }
+        #hero {
+            height: auto;
+            min-height: 88vh;
+            min-height: 88svh;
+            padding: 7rem 0 3rem;
+            isolation: isolate;
+        }
+        #portfolio, #about, #contact {
+            padding-top: clamp(3.5rem, 8vw, 7rem);
+            scroll-margin-top: 3rem;
+        }
+        :focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 4px;
+        }
+        .carousel-item {
+            flex: 0 0 min(320px, 90%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
         /* Custom scrollbar for the carousel */
         .carousel-container::-webkit-scrollbar {
@@ -47,14 +62,8 @@
         }
 
         .highlight-word {
-  color: var(--accent-color);
-}
-
-
-/* Then you can use it like this */
-body {
-  font-family: "YourCustomFontName", sans-serif;
-}
+            color: var(--accent-color);
+        }
 
         /* Keyframes for the hero star glow */
         @keyframes pulse-glow {
@@ -95,7 +104,7 @@ body {
 
         /* Glass-morphism for header pill */
         .glass-header-pill {
-            background-color: rgba(11, 11, 11, 0.2);
+            background-color: rgba(10, 14, 26, 0.85);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -107,19 +116,31 @@ body {
             display: inline-block;
             width: 0.6em; /* Adjust size based on font-size */
             height: 0.6em;
-            background-color: var(--accent-color);
-            border-radius: 4px;
             margin-right: 0.25rem;
             vertical-align: middle;
         }
+        .inline-accent-placeholder img {
+            filter: brightness(0) invert(1);
+            opacity: 0.65;
+        }
         .social-card {
-            background-color: #1a1a1a;
+            background-color: #111827;
             border: 1px solid rgba(255, 255, 255, 0.1);
             transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
         }
         .social-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(255, 212, 71, 0.1);
+            box-shadow: 0 15px 30px var(--glow-color);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #hero *, .fade-up-element, .title-underline::after, .social-card {
+                animation: none !important;
+                transition: none !important;
+            }
+            .fade-up-element {
+                opacity: 1;
+                transform: none;
+            }
         }
     </style>
 </head>
@@ -127,16 +148,16 @@ body {
 
     <!-- Header / Navigation (Pill-shaped) -->
     <header class="fixed top-0 left-0 w-full z-50 py-6 transition-all duration-300 ease-in-out">
-        <div class="glass-header-pill max-w-fit mx-auto px-6 py-2 rounded-full flex items-center justify-between space-x-8 lg:space-x-12">
+        <div class="glass-header-pill max-w-fit mx-auto px-4 sm:px-6 py-2 rounded-full flex items-center justify-between gap-3 sm:gap-8 lg:gap-12">
             <!-- Logo -->
-            <a href="#hero" class="text-xl font-bold text-gray-100 flex items-center">
+            <a href="#hero" aria-label="Naresh Choudhary home" class="text-xl font-bold text-gray-100 flex items-center">
                 <span class="text-3xl text-[var(--accent-color)] leading-none -mt-1 mr-2">✦</span>
                 <span class="font-poppins text-lg hidden md:block">Naresh Choudhary</span>
             </a>
             <!-- Menu Items -->
-            <nav class="flex items-center space-x-8 lg:space-x-12">
+            <nav aria-label="Main" class="flex items-center gap-4 sm:gap-8 lg:gap-12">
                 <a href="#portfolio" class="text-gray-400 hover:text-[var(--accent-color)] transition-colors duration-300 ease-in-out">Portfolio</a>
-                <a href="#contact" class="hidden md:block px-6 py-2 rounded-full border border-gray-700 bg-gray-800 text-[var(--accent-color)] font-semibold hover:border-[var(--accent-color)] hover:bg-[var(--glow-color)] transition-all duration-300 ease-in-out whitespace-nowrap">
+                <a href="#contact" class="px-4 sm:px-6 py-2 text-sm sm:text-base rounded-full border border-gray-700 bg-gray-800 text-[var(--accent-color)] font-semibold hover:border-[var(--accent-color)] hover:bg-[var(--glow-color)] transition-all duration-300 ease-in-out whitespace-nowrap">
                     Contact Me
                 </a>
             </nav>
@@ -153,15 +174,19 @@ body {
                     +1 Spots Available
                 </div>
                 <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold max-w-4xl mx-auto leading-tight md:leading-tight lg:leading-tight">
-                    Short-Form <span class="highlight-word"> Video Editing </span>  <br> <span class="inline-accent-placeholder"> <img src="https://raw.githubusercontent.com/nareshfr/Naresh-Portfolio/main/vecteezy_four-pointed-star-shape_59879953.png"></img> </span> for Brands & Creators 
+                    Short-Form <span class="highlight-word">Video Editing</span><br>
+                    <span class="inline-accent-placeholder"><img src="./vecteezy_four-pointed-star-shape_59879953.png" alt=""></span> for Brands &amp; Creators
                 </h1>
+                <a href="#portfolio" class="inline-flex items-center gap-2 mt-8 px-5 py-3 rounded-full border border-sky-400/40 text-sky-200 font-semibold hover:bg-sky-400/10">
+                    View my work <span aria-hidden="true">↓</span>
+                </a>
             </div>
 
             <!-- Center Glowing Star  -->
             <div class="absolute bottom-0 inset-x-0 -z-10 flex items-end justify-center">
-                <div id="parallax-star" class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
+                <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
                       
-                    <svg class="absolute inset-0 w-full h-full text-[var(--accent-color)] animate-[pulse-glow_5s_infinite_ease-in-out] filter blur-[30px] opacity-2" fill="currentColor" viewBox="0 0 24 24">
+                    <svg class="absolute inset-0 w-full h-full text-[var(--accent-color)] animate-[pulse-glow_5s_infinite_ease-in-out] blur-[30px]" fill="currentColor" fill-opacity="0.4" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12 2l3.09 6.34L22 9.27l-5 4.88L18.18 22 12 18.78 5.82 22 7 14.15l-5-4.88 6.91-1.03L12 2z"/>
                     </svg>
                      
@@ -178,9 +203,9 @@ body {
             <!-- Video Carousel -->
             <div class="relative">
                   <!-- Carousel Item 1 -->
-                <div id="carousel" class="carousel-container flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 cursor-grab active:cursor-grabbing">
+                <div id="carousel" class="carousel-container flex gap-6 overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth pb-4 cursor-grab active:cursor-grabbing">
 
-                    <div class="min-w-[320px] snap-center rounded-xl overflow-hidden shadow-lg transition-all duration-0.3s ease-in-out hover:scale-105 hover:shadow-[0_0_25px_5px_rgba(255,212,71,0.2)]">
+                    <div class="carousel-item snap-start rounded-xl overflow-hidden shadow-lg">
                         <div class="relative w-full aspect-[9/16] bg-gray-900">
                             <iframe 
                                 class="absolute top-0 left-0 w-full h-full lazy-video" 
@@ -193,7 +218,7 @@ body {
                     </div>
                     
                   <!-- Carousel Item 2.1 -->
-                    <div class="min-w-[320px] snap-center rounded-xl overflow-hidden shadow-lg transition-all duration-0.3s ease-in-out hover:scale-105 hover:shadow-[0_0_25px_5px_rgba(255,212,71,0.2)]">
+                    <div class="carousel-item snap-start rounded-xl overflow-hidden shadow-lg">
                         <div class="relative w-full aspect-[9/16] bg-gray-900">
                             <iframe 
                                 class="absolute top-0 left-0 w-full h-full lazy-video" 
@@ -206,7 +231,7 @@ body {
                     </div> 
                     
                     <!-- Carousel Item 2 -->
-                    <div class="min-w-[320px] snap-center rounded-xl overflow-hidden shadow-lg transition-all duration-0.3s ease-in-out hover:scale-105 hover:shadow-[0_0_25px_5px_rgba(255,212,71,0.2)]">
+                    <div class="carousel-item snap-start rounded-xl overflow-hidden shadow-lg">
                         <div class="relative w-full aspect-[9/16] bg-gray-900">
                             <iframe 
                                 class="absolute top-0 left-0 w-full h-full lazy-video" 
@@ -219,7 +244,7 @@ body {
                     </div>
 
                     <!-- Carousel Item 3.1 -->
-                    <div class="min-w-[320px] snap-center rounded-xl overflow-hidden shadow-lg transition-all duration-0.3s ease-in-out hover:scale-105 hover:shadow-[0_0_25px_5px_rgba(255,212,71,0.2)]">
+                    <div class="carousel-item snap-start rounded-xl overflow-hidden shadow-lg">
                         <div class="relative w-full aspect-[9/16] bg-gray-900">
                             <iframe 
                                 class="absolute top-0 left-0 w-full h-full lazy-video" 
@@ -232,7 +257,7 @@ body {
                     </div>
                     
                     <!-- Carousel Item 3 -->
-                    <div class="min-w-[320px] snap-center rounded-xl overflow-hidden shadow-lg transition-all duration-0.3s ease-in-out hover:scale-105 hover:shadow-[0_0_25px_5px_rgba(255,212,71,0.2)]">
+                    <div class="carousel-item snap-start rounded-xl overflow-hidden shadow-lg">
                         <div class="relative w-full aspect-[9/16] bg-gray-900">
                             <iframe 
                                 class="absolute top-0 left-0 w-full h-full lazy-video" 
@@ -244,7 +269,7 @@ body {
                         </div>
                     </div>
                     <!-- Carousel Item 4 -->
-                    <div class="min-w-[320px] snap-center rounded-xl overflow-hidden shadow-lg transition-all duration-0.3s ease-in-out hover:scale-105 hover:shadow-[0_0_25px_5px_rgba(255,212,71,0.2)]">
+                    <div class="carousel-item snap-start rounded-xl overflow-hidden shadow-lg">
                         <div class="relative w-full aspect-[9/16] bg-gray-900">
                             <iframe 
                                 class="absolute top-0 left-0 w-full h-full lazy-video" 
@@ -256,7 +281,7 @@ body {
                         </div>
                     </div>
                     <!-- Carousel Item 5 -->
-                    <div class="min-w-[320px] snap-center rounded-xl overflow-hidden shadow-lg transition-all duration-0.3s ease-in-out hover:scale-105 hover:shadow-[0_0_25px_5px_rgba(255,212,71,0.2)]">
+                    <div class="carousel-item snap-start rounded-xl overflow-hidden shadow-lg">
                         <div class="relative w-full aspect-[9/16] bg-gray-900">
                             <iframe 
                                 class="absolute top-0 left-0 w-full h-full lazy-video" 
@@ -271,7 +296,7 @@ body {
                     <!-- Carousel Item 6 -->
                 
                     <!-- Carousel Item 7 -->
-                    <div class="min-w-[320px] snap-center rounded-xl overflow-hidden shadow-lg transition-all duration-0.3s ease-in-out hover:scale-105 hover:shadow-[0_0_25px_5px_rgba(255,212,71,0.2)]">
+                    <div class="carousel-item snap-start rounded-xl overflow-hidden shadow-lg">
                         <div class="relative w-full aspect-[9/16] bg-gray-900">
                             <iframe 
                                 class="absolute top-0 left-0 w-full h-full lazy-video" 
@@ -284,7 +309,7 @@ body {
                     </div>
 
                     <!-- Carousel Item 8 -->
-                    <div class="min-w-[320px] snap-center rounded-xl overflow-hidden shadow-lg transition-all duration-0.3s ease-in-out hover:scale-105 hover:shadow-[0_0_25px_5px_rgba(255,212,71,0.2)]">
+                    <div class="carousel-item snap-start rounded-xl overflow-hidden shadow-lg">
                         <div class="relative w-full aspect-[9/16] bg-gray-900">
                             <iframe 
                                 class="absolute top-0 left-0 w-full h-full lazy-video" 
@@ -297,12 +322,12 @@ body {
                     </div>
                 </div>
                 <!-- Navigation Buttons (hidden on mobile) -->
-                <button id="scrollLeft" class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 p-2 bg-black/50 rounded-full text-[var(--accent-color)] hover:bg-[var(--accent-color)] hover:text-black transition-colors duration-300">
+                <button id="scrollLeft" aria-label="Previous videos" class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 p-2 bg-black/50 rounded-full text-[var(--accent-color)] hover:bg-[var(--accent-color)] hover:text-black transition-colors duration-300">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                     </svg>
                 </button>
-                <button id="scrollRight" class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 p-2 bg-black/50 rounded-full text-[var(--accent-color)] hover:bg-[var(--accent-color)] hover:text-black transition-colors duration-300">
+                <button id="scrollRight" aria-label="Next videos" class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 p-2 bg-black/50 rounded-full text-[var(--accent-color)] hover:bg-[var(--accent-color)] hover:text-black transition-colors duration-300">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                     </svg>
@@ -319,7 +344,7 @@ body {
                 <!-- Left: Profile Image or Logo -->
                 <div class="flex items-start justify-center md:justify-start">
                     <div class="w-40 h-40 sm:w-56 sm:h-56 rounded-full overflow-hidden border border-[var(--accent-color)] bg-gray-900 flex items-center justify-center">
-                        <img src="https://raw.githubusercontent.com/nareshfr/Naresh-Portfolio/main/narexh.png" alt="Naresh Choudhary Logo" class="w-full h-full object-cover">
+                        <img src="./narexh.png" loading="lazy" alt="Naresh Choudhary Logo" class="w-full h-full object-cover">
                     </div>
                 </div>
                 <!-- Right: Bio and Tools -->
@@ -345,7 +370,9 @@ body {
             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-8 text-center">
                 Let's Work Together 
             </h2>
-            <h5 class="text-1xl sm:text-2xl lg:text-2xl font-bold mb-8 text-center"> E-mail : contact.nareshdesigns@gmail.com</h5>
+            <p class="text-sm sm:text-lg mb-8 text-center">
+                <a href="mailto:contact.nareshdesigns@gmail.com" class="text-sky-200 underline underline-offset-4">contact.nareshdesigns@gmail.com</a>
+            </p>
             <div class="max-w-xl mx-auto">
                 <!-- Form -->
                 <form action="mailto:contact.nareshdesigns@gmail.com" method="post" enctype="text/plain" class="space-y-6">
@@ -492,10 +519,10 @@ body {
             if (carousel) {
                 // Smooth scroll logic for buttons
                 scrollLeftBtn.addEventListener('click', () => {
-                    carousel.scrollBy({ left: -carousel.offsetWidth * 0.8, behavior: 'smooth' });
+                    carousel.scrollBy({ left: -carousel.offsetWidth * 0.8 });
                 });
                 scrollRightBtn.addEventListener('click', () => {
-                    carousel.scrollBy({ left: carousel.offsetWidth * 0.8, behavior: 'smooth' });
+                    carousel.scrollBy({ left: carousel.offsetWidth * 0.8 });
                 });
                 
                 // Mouse drag to scroll
@@ -524,17 +551,6 @@ body {
                     const walk = (x - startX) * 2; //scroll-fast
                     carousel.scrollLeft = scrollLeft - walk;
                 });
-            }
-
-            // --- Parallax Effect for Hero Star ---
-            const parallaxStar = document.getElementById('parallax-star');
-            if (parallaxStar) {
-                window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    const baseScale = 2; // Start the star at 2x its original size
-    const scaleFactor = 1 + scrollY * 0.001; // Adjust this to change how much it grows
-    parallaxStar.style.transform = `scale(${baseScale * scaleFactor}) translateY(${scrollY * -0.2}px)`;
-});
             }
         });
     </script>
