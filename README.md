@@ -14,7 +14,9 @@ Put the media in `assets/` and update [content/site.js](content/site.js).
 
 Open [content/videos.js](content/videos.js). Paste an object between the square brackets of the appropriate list, including the trailing comma. Replace the sample details before saving. The order in each list sets the order on the page.
 
-For a **long-form** film, add this to `longForm`. The first entry makes [Long form](index.html#long-form) visible. A landscape poster at 1280 × 720 fits the grid.
+### Horizontal videos
+
+Add landscape videos to `longForm`, even if they’re short. The first entry shows the [Long form](index.html#long-form) section in the Video Library. Use a 16:9 poster, such as 1280 × 720.
 
 ```js
 {
@@ -23,12 +25,12 @@ For a **long-form** film, add this to `longForm`. The first entry makes [Long fo
   poster: "assets/posters/film.webp",
   year: 2026,
   role: "Editor",
-  featured: true,
-  summary: "What the film is about and what I edited.",
 },
 ```
 
-For a **short**, add this to `shortForm`. The [Short form](index.html#short-form) carousel uses portrait images, ideally 720 × 1280.
+### Vertical videos and Shorts
+
+Add portrait videos to `shortForm`. The [Short form](index.html#short-form) carousel uses 9:16 posters, such as 720 × 1280.
 
 ```js
 {
@@ -44,9 +46,15 @@ For a **short**, add this to `shortForm`. The [Short form](index.html#short-form
 - The year, role, featured flag and summary are optional. Use a short sentence for featured work. Playback starts on selection and the player is removed when you close it.
 - Keep a list empty with `[]` to hide that gallery.
 
-## Replace the video in Selected Work
+## Pin or replace a video in Selected Work
 
-In [content/videos.js](content/videos.js), find **Real Estate Ad** inside `shortForm`. Edit its `title`, `url`, `poster`, and `summary` to replace the video in both Selected Work and the library. To feature a different video and retain the ad in the library, move `featured: true` from the ad to the entry you want to showcase. The `longForm` list accepts the same flag.
+In [content/videos.js](content/videos.js), the current pinned video is **Real Estate Ad** in `shortForm`.
+
+1. Add the video you want to pin to `longForm` or `shortForm`.
+2. Put `featured: true,` in its entry. Add a `summary` if you want a caption in Selected Work.
+3. Remove `featured: true` from **Real Estate Ad** to keep it in the library and remove its pin.
+
+To replace the existing ad everywhere, edit its `title`, `url`, `poster`, and `summary` directly and keep `featured: true`. You can pin multiple videos. Selected Work lists featured projects first, then pinned horizontal videos and pinned shorts in list order.
 
 ## Add a project
 
